@@ -137,7 +137,7 @@ class HmiViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) { client.close() } // il ciclo si riconnette col nuovo IP
     }
 
-    fun setShowTabs(v: Boolean) {
+    fun updateShowTabs(v: Boolean) {
         showTabs = v
         prefs.edit().putBoolean("showTabs", v).apply()
     }
@@ -272,7 +272,7 @@ class HmiViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---- sfondo della pagina corrente ----
-    fun setBackground(uri: Uri) {
+    fun importBackground(uri: Uri) {
         val pid = currentPageId
         viewModelScope.launch(Dispatchers.IO) {
             try {

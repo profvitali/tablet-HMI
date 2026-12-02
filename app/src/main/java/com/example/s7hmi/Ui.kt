@@ -46,7 +46,7 @@ fun HmiScreen(vm: HmiViewModel) {
     var pageDialog by remember { mutableStateOf<String?>(null) } // "add" oppure "rename"
     var confirmDelete by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) vm.setBackground(uri)
+        if (uri != null) vm.importBackground(uri)
     }
     val currentPage = vm.pages.firstOrNull { it.id == vm.currentPageId }
 
@@ -99,7 +99,7 @@ fun HmiScreen(vm: HmiViewModel) {
 
     if (showSettings) {
         SettingsDialog(vm.config, vm.showTabs,
-            onSave = { c, tabs -> vm.saveConfig(c); vm.setShowTabs(tabs); showSettings = false },
+            onSave = { c, tabs -> vm.saveConfig(c); vm.updateShowTabs(tabs); showSettings = false },
             onDismiss = { showSettings = false })
     }
     editing?.let { t ->
